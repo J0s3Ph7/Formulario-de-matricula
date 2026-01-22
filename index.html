@@ -24,6 +24,47 @@
 
             <H1>Formulario de matricula</H1>
             <p>Preencha os dados abaixo para matricular seu filho na escola de educação infantil Estrelas do Amanhã.</p>
+       <form method="post" enctype="multipart/form-data">
+        <fieldset class="child-info">
+            <legend>informações da criança</legend>
+            
+            <div class="input-wrapper"> 
+            <label for="full-name">nome completo</label>
+            <input id="full-name" 
+            type="text" 
+            placeholder="qual o nome criança?">
+                
+        </div>
+        <div class="input-wrapper">
+            <label for="birth">data de nascimento</label>
+            <input type="date" id="birth" name="birth" lang="pt-br">
+
+        </div>
+
+        <div class="select-wrapper">
+            <label for="gender">sexo</label>
+            <select name="gender" id="gender">
+                <option value="female">feminino</option>
+                <option value="male">masculino</option>
+                <option value="na">não informar</option>
+            </select>
+       <div class="textarea-wrapper">
+    <label for="medical-info">Informações médicas</label>
+    <textarea name="medical-info" id="medical-info"
+        cols="30" rows="10"
+        placeholder="(A criança possui alguma condição médica que a escola deve estar ciente? Se sim, especifique.)"
+    ></textarea>
+</div>
+
+<div class="droparea-wrapper">
+    <input type="file" id="birth-file" name="birth-file">
+    <img src="assets/icons/cloud-upload.svg" alt="">
+    <p>clique para enviar o documento</p>
+</div>
+
+    </fieldset>
+       </form>
+       
         </div>
      </main>
 
@@ -32,8 +73,7 @@
             <header>
                 <img src="assets/icons/logo.svg" alt="estrelas da manha logo">
                 <h2>Porque cada momento de 
-                     
-                    <strong>
+                     <strong>
                     aprendizado
                   </strong>
                      conta
