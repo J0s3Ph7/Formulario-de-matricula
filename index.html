@@ -14,55 +14,67 @@
 </head>
 
 <body>
+    <body>
     <div id="app">
-     <main>
-        <div class="main-container">
-            <div class="back">
-                <img src="assets/icons/arrow-left-02.svg" alt="icone de voltar">
-                <span>Voltar</span>
-            </div>
+  <main>
+    <div class="main-container">
+      <div class="back">
+        <img src="assets/icons/arrow-left-02.svg" alt="Ícone de voltar">
+        <span>Voltar</span>
+      </div>
 
-            <H1>Formulario de matricula</H1>
-            <p>Preencha os dados abaixo para matricular seu filho na escola de educação infantil Estrelas do Amanhã.</p>
-       <form method="post" enctype="multipart/form-data">
+      <h1>Formulário de matrícula</h1>
+      <p>
+        Preencha os dados abaixo para matricular seu filho na escola de educação
+        infantil Estrelas do Amanhã.
+      </p>
+
+      <form method="post" enctype="multipart/form-data">
         <fieldset class="child-info">
-            <legend>informações da criança</legend>
-            
-            <div class="input-wrapper"> 
-            <label for="full-name">nome completo</label>
-            <input id="full-name" 
-            type="text" 
-            placeholder="qual o nome criança?">
-                
-        </div>
-        <div class="input-wrapper">
-            <label for="birth">data de nascimento</label>
+          <legend>Informações da criança</legend>
+
+          <div class="input-wrapper">
+            <label for="full-name">Nome completo</label>
+            <input
+              id="full-name"
+              type="text"
+              name="full-name"
+              placeholder="Qual o nome da criança?"
+            >
+          </div>
+
+          <div class="input-wrapper">
+            <label for="birth">Data de nascimento</label>
             <input type="date" id="birth" name="birth" lang="pt-br">
+          </div>
 
-        </div>
-
-        <div class="select-wrapper">
-            <label for="gender">sexo</label>
+          <div class="select-wrapper">
+            <label for="gender">Sexo</label>
             <select name="gender" id="gender">
-                <option value="female">feminino</option>
-                <option value="male">masculino</option>
-                <option value="na">não informar</option>
+              <option value="">Selecione</option>
+              <option value="female">Feminino</option>
+              <option value="male">Masculino</option>
+              <option value="na">Prefiro não informar</option>
             </select>
-       <div class="textarea-wrapper">
-    <label for="medical-info">Informações médicas</label>
-    <textarea name="medical-info" id="medical-info"
-        cols="30" rows="5"
-        placeholder="(A criança possui alguma condição médica que a escola deve estar ciente? Se sim, especifique.)"
-    ></textarea>
-</div>
+          </div>
 
-<div class="droparea-wrapper">
-<label for="birth-file">Certidao de Nascimento</label>
+          <div class="textarea-wrapper">
+            <label for="medical-info">Informações médicas</label>
+            <textarea
+              name="medical-info"
+              id="medical-info"
+              cols="30"
+              rows="5"
+              placeholder="A criança possui alguma condição médica que a escola deve saber?"
+            ></textarea>
+          </div>
 
-    <div class="dropzone">
-    <input type="file" id="birth-file" name="birth-file">
-   
-     <svg width="59" height="60" viewBox="0 0 59 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="droparea-wrapper">
+            <label for="birth-file">Certidão de nascimento</label>
+
+            <div class="dropzone">
+              <input type="file" id="birth-file" name="birth-file">
+              <svg width="59" height="60" viewBox="0 0 59 60" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_dd_2190_1933)">
 <path d="M40.4552 18.0221C40.47 18.022 40.485 18.022 40.5 18.022C45.4706 18.022 49.5 22.0588 49.5 27.0386C49.5 31.6796 46 35.5016 41.5 36M40.4552 18.0221C40.4848 17.6921 40.5 17.3579 40.5 17.0202C40.5 10.9339 35.5752 6 29.5 6C23.7465 6 19.0247 10.4253 18.5408 16.0638M40.4552 18.0221C40.2506 20.2952 39.3572 22.3692 37.9856 24.033M18.5408 16.0638C13.468 16.5475 9.5 20.8278 9.5 26.0366C9.5 30.8834 12.9355 34.9264 17.5 35.8546M18.5408 16.0638C18.8565 16.0337 19.1765 16.0183 19.5 16.0183C21.7516 16.0183 23.8295 16.7639 25.501 18.022" stroke="#D6D3D1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M29.5 26V42M29.5 26C28.0996 26 25.4831 29.9886 24.5 31M29.5 26C30.9004 26 33.517 29.9886 34.5 31" stroke="#D6D3D1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -87,34 +99,87 @@
 </defs>
 </svg>
 
+              <p>Clique para enviar o documento</p>
+            </div>
+          </div>
+        </fieldset>
 
-    <p>clique para enviar o documento</p>
+        <fieldset class="address">
+          <legend>Endereço residencial</legend>
+
+          <div class="input-wrapper">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" name="cep">
+          </div>
+
+          <div class="flex">
+            <div class="input-wrapper flex2">
+              <label for="street">Rua</label>
+              <input
+                type="text"
+                id="street"
+                name="street"
+                value="Rua das Flores"
+                disabled
+              >
+            </div>
+
+            <div class="input-wrapper flex1">
+              <label for="number">Número</label>
+              <input type="number" id="number" name="number"
+              value="123" disabled>
+            </div>
+          </div>
+
+          <div class="flex">
+            <div class="input-wrapper flex2">
+              <label for="city">Cidade</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                value="Rio de Janeiro"
+                disabled
+              >
+            </div>
+
+            <div class="input-wrapper flex1">
+              <label for="state">Estado</label>
+              <input
+                type="text"
+                id="state"
+                name="state"
+                value="Rio de Janeiro"
+                disabled
+              >
+            </div>
+          </div>
+        </fieldset>
+      </form>
     </div>
+  </main>
+
+  <aside>
+    <div class="aside-container">
+      <header>
+        <img src="assets/icons/logo.svg" alt="Estrelas do Amanhã logo">
+
+        <h2>
+          Porque cada momento de <strong>aprendizado</strong> conta
+        </h2>
+
+        <p>
+          Inscreva seu filho em nossa escola e veja-o florescer em um ambiente
+          acolhedor, seguro e estimulante.
+        </p>
+      </header>
+
+      <img
+        src="assets/Illustration.svg"
+        alt="Ilustração de uma professora"
+      >
+    </div>
+  </aside>
 </div>
-
-    </fieldset>
-       </form>
-       
-        </div>
-     </main>
-
-     <aside>
-        <div class="aside-container">
-            <header>
-                <img src="assets/icons/logo.svg" alt="estrelas da manha logo">
-                <h2>Porque cada momento de 
-                     <strong>
-                    aprendizado
-                  </strong>
-                     conta
-                    </h2>
-
-                <p>Inscreva seu filho em nossa escola e veja-o florescer em um ambiente acolhedor, seguro e estimulante.</p>
-            </header>
-            <img src="assets/Illustration.svg" alt="ilustracao de uma professora">
-
-        </div>
-     </aside>
-   </div>
 </body>
 </html>
