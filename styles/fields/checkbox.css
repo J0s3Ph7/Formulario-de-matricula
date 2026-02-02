@@ -1,0 +1,50 @@
+.terms-wrapper {
+  margin-top: 3rem;
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+}
+
+.terms-wrapper strong {
+  font-weight: 500;
+  color: var(--text-highlight);
+}
+
+/* LABEL do checkbox */
+.checkbox-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  cursor: pointer;
+}
+
+/* INPUT checkbox */
+.checkbox-wrapper input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ÍCONE do checkbox */
+.checkbox-image {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+
+  background-image: url(/assets/icons/check-box-deafult.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* HOVER / FOCUS */
+.checkbox-wrapper:hover .checkbox-image,
+.checkbox-wrapper:focus-within .checkbox-image {
+  background-image: url(/assets/icons/checkbox-2.svg);
+}
+
+/* CHECKED */
+.checkbox-wrapper:has(input:checked) .checkbox-image {
+  background-image: url(/assets/icons/checkbox-3.svg);
+}
