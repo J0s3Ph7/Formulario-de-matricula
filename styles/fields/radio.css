@@ -1,56 +1,73 @@
 label + .radio-wrapper {
-    margin-top: 1rem;
+  margin-top: 1rem;
 }
 
 .radio-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-    gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 1rem;
 }
 
+/* CARD */
 .radio-inner {
-    border: 1px solid var(--stroke-default);
-    border-radius: .5rem ;
-    
-    display: grid;
-    justify-items: center;
-    gap: .5rem;
-    padding: 2rem .5rem .5rem;
-    
-    position: relative;
-    & input,
-    & input:focus,
-    & input:hover {
-        
-        
-        position: absolute;
-        inset: 0;
-    }
+  border: 1px solid var(--stroke-default);
+  border-radius: .5rem;
 
-    .radio-image {
-        background-image: url(assets/icons/radio-default.svg);
-        
-        width: 1.5rem;
-        height: 1.5rem;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  gap: .5rem;
 
-        position: absolute;
-        top: .5rem;
-        left: .5rem;
-    }
-    
-    &:hover, &:focus-within {
-        border: 1px solid var(--stroke-highlight);
+  padding: 2rem .5rem .75rem;
+  position: relative;
+  cursor: pointer;
+}
 
-        & .radio-image {
-            background-image: url(/assets/icons/radio-hover.svg);
-        }
-    }
+/* INPUT invisível mas clicável */
+.radio-inner input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
 
-   &:has(:checked) {
-    border: 2px solid var(--stroke-highlight);
+/* ÍCONE DO RADIO */
+.radio-check {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
 
-    & .radio-image {
-        background-image: url(/assets/icons/radio-checked.svg);
-    }
-   } 
+  width: 1.5rem;
+  height: 1.5rem;
+  background-image: url(assets/icons/radio-default.svg);
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* ÍCONE DO ESPORTE */
+.radio-inner img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  display: block;
+}
+
+/* HOVER / FOCUS */
+.radio-inner:hover,
+.radio-inner:focus-within {
+  border: 1px solid var(--stroke-highlight);
+}
+
+.radio-inner:hover .radio-check,
+.radio-inner:focus-within .radio-check {
+  background-image: url(assets/icons/radio-hover.svg);
+}
+
+/* CHECKED */
+.radio-inner:has(input:checked) {
+  border: 2px solid var(--stroke-highlight);
+}
+
+.radio-inner:has(input:checked) .radio-check {
+  background-image: url(assets/icons/radio-checked.svg);
 }
